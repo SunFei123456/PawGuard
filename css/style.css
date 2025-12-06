@@ -1,0 +1,846 @@
+/* 
+ * =====================================================
+ * PawGuard 爪爪守护 - 全局样式表
+ * 主题风格：温暖、治愈、简洁
+ * 作者：孙飞哥哥的AI助手
+ * ===================================================== */
+
+/* =====================================================
+ * 一、CSS 变量定义（根元素）
+ * 定义全局可复用的颜色、间距、过渡效果等变量
+ * ===================================================== */
+:root {
+    /* ---------- 颜色调色板 ---------- */
+    --primary-color: #FF9F43;      /* 主色调 - 温暖橙色 */
+    --primary-hover: #EE8E32;      /* 主色悬停状态 - 深橙色 */
+    --secondary-color: #54A0FF;    /* 辅助色 - 天蓝色，传递信任感 */
+    --accent-color: #FF6B6B;       /* 强调色 - 柔和红色，表达爱心 */
+    --bg-color: #FFFBF5;           /* 页面背景色 - 温暖米色 */
+    --card-bg: #FFFFFF;            /* 卡片背景色 */
+    --text-main: #2D3436;          /* 主要文字颜色 - 深灰 */
+    --text-light: #636E72;         /* 次要文字颜色 - 浅灰 */
+    --white: #FFFFFF;              /* 白色 */
+
+    /* ---------- 间距与布局 ---------- */
+    --container-width: 1200px;     /* 容器最大宽度 */
+    --header-height: 80px;         /* 顶部导航栏高度 */
+
+    /* ---------- 过渡动画 ---------- */
+    --transition-base: all 0.3s ease;  /* 基础过渡效果 */
+}
+
+/* =====================================================
+ * 二、重置样式与基础设置
+ * 清除浏览器默认样式，统一各浏览器表现
+ * ===================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition-base);
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* =====================================================
+ * 三、工具类（Utility Classes）
+ * 可复用的通用样式类
+ * ===================================================== */
+
+/* 内容容器 - 限制最大宽度并居中 */
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ---------- 按钮基础样式 ---------- */
+.btn {
+    display: inline-block;         /* 行内块元素 */
+    padding: 12px 30px;            /* 内边距 */
+    border-radius: 50px;           /* 圆角（胶囊形状） */
+    font-weight: 600;              /* 字体粗细 */
+    cursor: pointer;               /* 鼠标指针 */
+    transition: var(--transition-base);  /* 过渡效果 */
+    border: none;                  /* 去除边框 */
+    font-size: 1rem;               /* 字体大小 */
+}
+
+/* 主要按钮 - 实心橙色 */
+.btn-primary {
+    background-color: var(--primary-color);  /* 背景色 */
+    color: var(--white);                     /* 文字颜色 */
+    box-shadow: 0 4px 15px rgba(255, 159, 67, 0.3);  /* 阴影效果 */
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 159, 67, 0.4);
+}
+
+/* 轮廓按钮 - 透明背景带边框 */
+.btn-outline {
+    border: 2px solid var(--primary-color);  /* 边框 */
+    color: var(--primary-color);             /* 文字颜色 */
+    background: transparent;                 /* 透明背景 */
+}
+
+.btn-outline:hover {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+.section-padding {
+    padding: 100px 0;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.mb-1 {
+    margin-bottom: 1rem;
+}
+
+.mb-2 {
+    margin-bottom: 2rem;
+}
+
+.mb-3 {
+    margin-bottom: 3rem;
+}
+
+/* =====================================================
+ * 四、排版样式（Typography）
+ * 标题和文字的统一样式
+ * ===================================================== */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: 3.5rem;
+}
+
+h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+h3 {
+    font-size: 1.5rem;
+}
+
+/* =====================================================
+ * 五、页头与导航栏（Header & Navigation）
+ * 固定在顶部的导航栏样式
+ * ===================================================== */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--header-height);
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+/* Logo 样式 */
+.logo {
+    display: flex;                 /* 弹性布局 */
+    align-items: center;           /* 垂直居中 */
+    gap: 10px;                     /* 图标与文字间距 */
+    font-size: 1.5rem;             /* 字体大小 */
+    font-weight: 800;              /* 字体粗细 */
+    color: var(--primary-color);   /* 主色调 */
+}
+
+.logo svg {
+    width: 40px;
+    height: 40px;
+}
+
+/* 导航菜单 */
+.nav-menu {
+    display: flex;                 /* 弹性布局 */
+    gap: 30px;                     /* 菜单项间距 */
+}
+
+/* 导航链接 */
+.nav-link {
+    font-weight: 500;              /* 字体粗细 */
+    color: var(--text-main);       /* 文字颜色 */
+    position: relative;            /* 相对定位，用于下划线 */
+}
+
+/* 导航链接下划线（伪元素） */
+.nav-link::after {
+    content: '';                   /* 空内容 */
+    position: absolute;            /* 绝对定位 */
+    bottom: -5px;                  /* 位于文字下方 */
+    left: 0;                       /* 左对齐 */
+    width: 0;                      /* 初始宽度为0 */
+    height: 2px;                   /* 下划线高度 */
+    background-color: var(--primary-color);  /* 下划线颜色 */
+    transition: var(--transition-base);      /* 过渡动画 */
+}
+
+.nav-link:hover {
+    color: var(--primary-color);
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.nav-link.active {
+    color: var(--primary-color);
+}
+
+/* =====================================================
+ * 六、动画效果（Animations）
+ * 定义页面中使用的各种动画
+ * ===================================================== */
+
+/* ---------- 淡入上移动画 ---------- */
+/* 元素从下方滑入并逐渐显示 */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 滚动触发动画的元素（初始隐藏） */
+.animate-on-scroll {
+    opacity: 0;                    /* 默认隐藏 */
+}
+
+/* 元素进入视口时触发动画 */
+.animate-on-scroll.is-visible {
+    animation: fadeInUp 0.8s ease forwards;  /* 播放淡入上移动画 */
+}
+
+/* ---------- 动画延迟类 ---------- */
+/* 用于列表项的错开动画效果 */
+.delay-100 {
+    animation-delay: 0.1s;
+}
+
+.delay-200 {
+    animation-delay: 0.2s;
+}
+
+.delay-300 {
+    animation-delay: 0.3s;
+}
+
+/* ---------- 浮动动画 ---------- */
+/* 用于首页主图的上下浮动效果 */
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+.floating {
+    animation: float 6s ease-in-out infinite;
+}
+
+/* =====================================================
+ * 七、组件样式（Components）
+ * 页面中可复用的UI组件
+ * ===================================================== */
+
+/* ---------- 首页英雄区（Hero Section） ---------- */
+/* 首屏大图展示区域 */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: var(--header-height);
+}
+
+/* 英雄区内容布局 */
+.hero-content {
+    display: grid;                 /* 网格布局 */
+    grid-template-columns: 1fr 1fr;/* 两列等宽 */
+    align-items: center;           /* 垂直居中 */
+    gap: 50px;                     /* 列间距 */
+}
+
+.hero-text h1 {
+    margin-bottom: 20px;
+}
+
+.hero-text p {
+    font-size: 1.2rem;
+    color: var(--text-light);
+    margin-bottom: 30px;
+}
+
+/* 英雄区图片样式 */
+.hero-image img {
+    border-radius: 20px;           /* 圆角 */
+    box-shadow: 20px 20px 0 var(--primary-color);  /* 偏移阴影装饰 */
+}
+
+/* ---------- 卡片网格布局（Card Grid） ---------- */
+/* 用于展示宠物、故事等内容的卡片列表 */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+/* 卡片基础样式 */
+.card {
+    background: var(--card-bg);    /* 白色背景 */
+    border-radius: 15px;           /* 圆角 */
+    overflow: hidden;              /* 隐藏溢出（用于图片圆角） */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);  /* 柔和阴影 */
+    transition: var(--transition-base);  /* 过渡效果 */
+}
+
+/* 卡片悬停效果 */
+.card:hover {
+    transform: translateY(-10px);  /* 上移效果 */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);  /* 增强阴影 */
+}
+
+/* 卡片图片容器 */
+.card-img {
+    height: 250px;                 /* 固定高度 */
+    overflow: hidden;              /* 隐藏溢出 */
+}
+
+.card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.card:hover .card-img img {
+    transform: scale(1.1);
+}
+
+.card-body {
+    padding: 25px;
+}
+
+.card-title {
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+}
+
+.card-text {
+    color: var(--text-light);
+    margin-bottom: 20px;
+}
+
+/* ---------- 页脚（Footer） ---------- */
+/* 网站底部信息区域 */
+footer {
+    background-color: #2d3436;
+    color: var(--white);
+    padding: 80px 0 20px;
+}
+
+/* 页脚内容网格布局 */
+.footer-content {
+    display: grid;                 /* 网格布局 */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));  /* 自适应列 */
+    gap: 40px;                     /* 列间距 */
+    margin-bottom: 60px;           /* 底部间距 */
+}
+
+.footer-col h4 {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    color: var(--primary-color);
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: #b2bec3;
+}
+
+.footer-links a:hover {
+    color: var(--white);
+}
+
+/* 版权信息 */
+.copyright {
+    text-align: center;            /* 居中 */
+    padding-top: 20px;             /* 顶部内边距 */
+    border-top: 1px solid rgba(255, 255, 255, 0.1);  /* 顶部分隔线 */
+    color: #b2bec3;                /* 浅灰色 */
+}
+
+/* =====================================================
+ * 八、特定页面样式（Specific Page Styles）
+ * 各页面独有的样式定义
+ * ===================================================== */
+
+/* ---------- 数据统计区（首页第二屏） ---------- */
+.stats-section {
+    background-color: var(--white);
+}
+
+.stats-grid {
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+}
+
+/* 统计数字样式 */
+.stat-item h3 {
+    font-size: 3rem;               /* 大号字体 */
+    color: var(--primary-color);   /* 主色调 */
+}
+
+/* ---------- 领养流程步骤（首页第四屏） ---------- */
+.process-steps {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+}
+
+/* 单个步骤项 */
+.step-item {
+    text-align: center;            /* 文字居中 */
+    flex: 1;                       /* 等分空间 */
+    position: relative;            /* 相对定位 */
+    z-index: 1;                    /* 层级高于连接线 */
+}
+
+/* 步骤图标 */
+.step-icon {
+    width: 80px;                   /* 宽度 */
+    height: 80px;                  /* 高度 */
+    background: var(--white);      /* 白色背景 */
+    border-radius: 50%;            /* 圆形 */
+    display: flex;                 /* 弹性布局 */
+    align-items: center;           /* 垂直居中 */
+    justify-content: center;       /* 水平居中 */
+    margin: 0 auto 20px;           /* 居中并留底部间距 */
+    font-size: 2rem;               /* 图标大小 */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);  /* 阴影 */
+    border: 2px solid var(--primary-color);     /* 边框 */
+}
+
+/* 步骤之间的连接线 */
+.process-line {
+    position: absolute;            /* 绝对定位 */
+    top: 40px;                     /* 垂直位置（图标中心） */
+    left: 0;                       /* 左对齐 */
+    width: 100%;                   /* 全宽 */
+    height: 2px;                   /* 线条高度 */
+    background: #dfe6e9;           /* 浅灰色 */
+    z-index: 0;                    /* 层级低于图标 */
+}
+
+/* ---------- 表单样式（Forms） ---------- */
+/* 表单组容器 */
+.form-group {
+    margin-bottom: 20px;
+}
+
+/* 表单控件（输入框、选择框等） */
+.form-control {
+    width: 100%;                   /* 全宽 */
+    padding: 15px;                 /* 内边距 */
+    border: 1px solid #dfe6e9;     /* 边框 */
+    border-radius: 8px;            /* 圆角 */
+    font-size: 1rem;               /* 字体大小 */
+    font-family: inherit;          /* 继承字体 */
+}
+
+/* 表单控件聚焦状态 */
+.form-control:focus {
+    outline: none;                 /* 去除默认轮廓 */
+    border-color: var(--primary-color);  /* 边框变为主色调 */
+}
+
+/* 文本域特殊样式 */
+textarea.form-control {
+    resize: vertical;              /* 只允许垂直调整大小 */
+    min-height: 120px;             /* 最小高度 */
+}
+
+/* =====================================================
+ * 九、新增组件样式（New Components）
+ * 后续添加的UI组件
+ * ===================================================== */
+
+/* ---------- FAQ 手风琴组件 ---------- */
+/* 常见问题折叠面板 */
+.faq-item {
+    background: var(--white);
+    border-radius: 10px;
+    margin-bottom: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+/* FAQ 问题标题 */
+.faq-question {
+    padding: 20px;                 /* 内边距 */
+    cursor: pointer;               /* 手型指针 */
+    display: flex;                 /* 弹性布局 */
+    justify-content: space-between;/* 两端对齐 */
+    align-items: center;           /* 垂直居中 */
+    font-weight: 600;              /* 字体粗细 */
+    transition: background 0.3s;   /* 背景过渡 */
+}
+
+.faq-question:hover {
+    background: #f9f9f9;
+}
+
+/* FAQ 答案内容（默认收起） */
+.faq-answer {
+    padding: 0 20px;               /* 水平内边距 */
+    max-height: 0;                 /* 初始高度为0（隐藏） */
+    overflow: hidden;              /* 隐藏溢出 */
+    transition: max-height 0.3s ease, padding 0.3s ease;  /* 展开动画 */
+    color: var(--text-light);      /* 浅色文字 */
+    line-height: 1.6;              /* 行高 */
+}
+
+/* FAQ 展开状态的答案 */
+.faq-item.active .faq-answer {
+    padding: 0 20px 20px;          /* 添加底部内边距 */
+    max-height: 200px;             /* 最大高度（允许内容显示） */
+}
+
+.faq-toggle {
+    transition: transform 0.3s;
+}
+
+.faq-item.active .faq-toggle {
+    transform: rotate(180deg);
+}
+
+/* ---------- 活动卡片（Event Card） ---------- */
+/* 用于展示近期活动信息 */
+.event-card {
+    display: flex;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    margin-bottom: 30px;
+    transition: transform 0.3s;
+}
+
+.event-card:hover {
+    transform: translateY(-5px);
+}
+
+/* 活动日期区域 */
+.event-date {
+    background: var(--primary-color);  /* 主色调背景 */
+    color: white;                  /* 白色文字 */
+    padding: 20px;                 /* 内边距 */
+    display: flex;                 /* 弹性布局 */
+    flex-direction: column;        /* 垂直排列 */
+    align-items: center;           /* 水平居中 */
+    justify-content: center;       /* 垂直居中 */
+    min-width: 100px;              /* 最小宽度 */
+    text-align: center;            /* 文字居中 */
+}
+
+.event-day {
+    font-size: 2rem;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.event-month {
+    font-size: 1rem;
+    text-transform: uppercase;
+}
+
+.event-details {
+    padding: 25px;
+    flex: 1;
+}
+
+/* ---------- 性格雷达图（Personality Radar） ---------- */
+/* 简化的CSS实现，用于展示宠物性格特征 */
+.radar-container {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin: 0 auto;
+    background: radial-gradient(circle at center, transparent 19%, #eee 20%, transparent 21%),
+        radial-gradient(circle at center, transparent 39%, #eee 40%, transparent 41%),
+        radial-gradient(circle at center, transparent 59%, #eee 60%, transparent 61%),
+        radial-gradient(circle at center, transparent 79%, #eee 80%, transparent 81%);
+    border-radius: 50%;
+    border: 1px solid #eee;
+}
+
+.radar-poly {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0.6;
+    transform: scale(0.8);
+}
+
+/* 雷达图标签（需要JS配合定位） */
+.stat-label {
+    position: absolute;
+    font-size: 0.8rem;
+    color: var(--text-light);
+    font-weight: bold;
+}
+
+/* ---------- 瀑布流照片墙（Masonry Grid） ---------- */
+/* 用于展示领养成功案例照片 */
+.masonry-grid {
+    column-count: 3;
+    column-gap: 20px;
+}
+
+.masonry-item {
+    break-inside: avoid;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.masonry-item img {
+    width: 100%;
+    border-radius: 15px;
+    transition: transform 0.3s;
+}
+
+.masonry-item:hover img {
+    transform: scale(1.05);
+}
+
+/* ---------- 赞助卡片（Sponsor Card） ---------- */
+/* 用于展示赞助/捐赠信息 */
+.sponsor-card {
+    border: 2px dashed var(--primary-color);
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    background: #fffbf0;
+}
+
+/* =====================================================
+ * 十、志愿者页面专属样式
+ * 志愿者招募页面的增强样式
+ * ===================================================== */
+
+/* 页面头部横幅 */
+.page-header {
+    height: 60vh;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    color: white;
+}
+
+/* 页面头部遮罩层 */
+.page-header::before {
+    content: '';                   /* 空内容 */
+    position: absolute;            /* 绝对定位 */
+    top: 0;
+    left: 0;
+    width: 100%;                   /* 全宽 */
+    height: 100%;                  /* 全高 */
+    background: rgba(0, 0, 0, 0.4);/* 半透明黑色遮罩 */
+    z-index: 1;                    /* 层级 */
+}
+
+.page-header .text-center {
+    position: relative;
+    z-index: 2;
+}
+
+.page-header h1 {
+    font-size: 4rem;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- 志愿者角色卡片 ---------- */
+/* 展示不同志愿者岗位 */
+.volunteer-role-card {
+    background: white;
+    padding: 50px 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+    height: 100%;
+}
+
+.volunteer-role-card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 25px 50px rgba(255, 159, 67, 0.15);
+    border-color: var(--primary-color);
+}
+
+/* 角色图标容器 */
+.role-icon {
+    width: 100px;                  /* 宽度 */
+    height: 100px;                 /* 高度 */
+    background: #fff0e0;           /* 淡橙色背景 */
+    border-radius: 50%;            /* 圆形 */
+    display: flex;                 /* 弹性布局 */
+    align-items: center;           /* 垂直居中 */
+    justify-content: center;       /* 水平居中 */
+    margin: 0 auto 30px;           /* 居中并留底部间距 */
+    font-size: 3.5rem;             /* 图标大小 */
+    transition: all 0.5s ease;     /* 过渡效果 */
+    color: var(--primary-color);   /* 主色调 */
+}
+
+/* 悬停时图标旋转效果 */
+.volunteer-role-card:hover .role-icon {
+    background: var(--primary-color);  /* 背景变为主色调 */
+    color: white;                  /* 图标变白 */
+    transform: rotateY(360deg);    /* Y轴旋转360度 */
+}
+
+/* ---------- 志愿者图片展示墙 ---------- */
+.volunteer-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 250px);
+    gap: 20px;
+}
+
+/* 图片展示项 */
+.gallery-item {
+    border-radius: 20px;           /* 圆角 */
+    overflow: hidden;              /* 隐藏溢出 */
+    position: relative;            /* 相对定位 */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);  /* 阴影 */
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+/* 图片悬停遮罩层 */
+.gallery-item::after {
+    content: '';                   /* 空内容 */
+    position: absolute;            /* 绝对定位 */
+    top: 0;
+    left: 0;
+    width: 100%;                   /* 全宽 */
+    height: 100%;                  /* 全高 */
+    background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.5));  /* 渐变遮罩 */
+    opacity: 0;                    /* 默认透明 */
+    transition: opacity 0.3s ease; /* 透明度过渡 */
+}
+
+.gallery-item:hover::after {
+    opacity: 1;
+}
+
+/* ---------- 志愿者福利卡片 ---------- */
+.perk-card {
+    background: white;
+    padding: 40px 20px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+    height: 100%;
+}
+
+.perk-card:hover {
+    transform: translateY(-10px);
+}
+
+/* 福利图标容器 */
+.perk-icon-wrapper {
+    width: 80px;                   /* 宽度 */
+    height: 80px;                  /* 高度 */
+    background: var(--bg-color);   /* 背景色 */
+    border-radius: 50%;            /* 圆形 */
+    margin: 0 auto 20px;           /* 居中并留底部间距 */
+    display: flex;                 /* 弹性布局 */
+    align-items: center;           /* 垂直居中 */
+    justify-content: center;       /* 水平居中 */
+    font-size: 2rem;               /* 图标大小 */
+    color: var(--primary-color);   /* 主色调 */
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.05);  /* 内阴影 */
+}
